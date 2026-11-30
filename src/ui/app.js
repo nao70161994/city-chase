@@ -502,5 +502,10 @@ if (query.has('seed')) {
   openSetup();
 }
 
+// Offline support. Fails quietly where service workers are unavailable.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
 // For debugging from the console.
 window.cityChase = game;
