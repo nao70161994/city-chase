@@ -140,8 +140,11 @@ src/engine/   乱数、グラフ、ルール
 src/mapgen/   マップ生成と検証
 src/bots/     ボット(random / chase / evade)
 src/sim/      ボット同士の対戦と集計
+src/ui/       ゲーム画面(CPU 対戦)
 tests/        テスト
 dev/          ブラウザ用の開発ページ(テスト、シミュレーション)
 tools/        Windows 用のローカルサーバー
+index.html    ゲーム画面の入口
 ```
-ゲーム画面(PWA)とオンライン対戦は、これから追加する。
+- ゲーム画面は、`observe` が返す情報だけを描画する。刑事役の画面には、逃走者の非公開の位置を渡さない。
+- PWA 化とオンライン対戦は、これから追加する。

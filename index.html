@@ -2,18 +2,53 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2933">
 <title>City Chase</title>
-<style>
-  body { font: 16px/1.6 system-ui, sans-serif; margin: 24px; }
-</style>
+<link rel="stylesheet" href="src/ui/style.css">
 </head>
 <body>
-<h1>City Chase</h1>
-<p>ゲーム画面は未実装です。開発用のページ:</p>
-<ul>
-  <li><a href="dev/tests.html">テスト</a></li>
-  <li><a href="dev/sim.html">ボット同士の対戦シミュレーション</a></li>
-</ul>
+<header id="bar">
+  <strong>City Chase</strong>
+  <span id="round"></span>
+  <span class="spacer"></span>
+  <button id="fit" type="button" title="全体を表示">全体</button>
+  <button id="focus" type="button" title="自分の位置へ">現在地</button>
+  <button id="menu" type="button">新規</button>
+</header>
+
+<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="マップ">
+  <g id="edges"></g>
+  <g id="stations"></g>
+  <g id="marks"></g>
+</svg>
+
+<section id="panel" aria-live="polite"></section>
+
+<div id="setup" class="overlay">
+  <form id="setup-form">
+    <h1>City Chase</h1>
+    <p class="lead">逃走者1人を刑事5人が追う追跡ゲーム。相手は CPU です。</p>
+    <fieldset>
+      <legend>あなたの役割</legend>
+      <label><input type="radio" name="role" value="fugitive" checked> 逃走者</label>
+      <label><input type="radio" name="role" value="detectives"> 刑事(5人を操作)</label>
+    </fieldset>
+    <label class="row">マップの大きさ
+      <select name="nodes">
+        <option value="60">小(60 駅)</option>
+        <option value="120" selected>中(120 駅)</option>
+        <option value="199">大(199 駅)</option>
+      </select>
+    </label>
+    <label class="row">シード値
+      <input name="seed" type="number" min="0" max="999999999" inputmode="numeric">
+    </label>
+    <button type="submit" class="primary">はじめる</button>
+    <p class="links"><a href="dev/tests.html">テスト</a> · <a href="dev/sim.html">対戦シミュレーション</a></p>
+  </form>
+</div>
+
+<script type="module" src="src/ui/app.js"></script>
 </body>
 </html>
