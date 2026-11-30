@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Chase simulation</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 16px; }
+  pre { background: #f6f8fa; padding: 8px; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>City Chase simulation</h1>
+<p>Query: <code>?maps=5&amp;games=40&amp;fugitive=evade&amp;detective=chase&amp;nodes=199&amp;seed=1</code></p>
+<pre id="out">running...</pre>
+<script type="module">
+  const out = document.getElementById('out');
+  try {
+    const { runSeries } = await import('../src/sim/sim.js');
+    const q = new URLSearchParams(location.search);
+    const started = performance.now();
+    const result = runSeries({
+      maps: Number(q.get('maps') || 5),
+      gamesPerMap: Number(q.get('games') || 40),
+      seed: Number(q.get('seed') || 1),
+      fugitive: q.get('fugitive') || 'evade',
+      detective: q.get('detective') || 'chase',
+      mapParams: { nodeCount: Number(q.get('nodes') || 199) },
+    });
+    result.elapsedMs = Math.round(performance.now() - started);
+    out.textContent = JSON.stringify(result, null, 2);
+    window.__result = result;
+  } catch (err) {
+    out.textContent = `error: ${err && err.stack ? err.stack : err}`;
+    window.__result = { error: String(err) };
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "city-chase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Asymmetric pursuit game on randomly generated city maps",
+  "scripts": {
+    "test": "node tests/run-node.js",
+    "sim": "node src/sim/cli.js"
+  }
+}

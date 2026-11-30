@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Chase tests</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 16px; }
+  .ok { color: #1a7f37; }
+  .fail { color: #cf222e; }
+  pre { background: #f6f8fa; padding: 8px; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>City Chase tests</h1>
+<p id="summary">running...</p>
+<ul id="list"></ul>
+<script type="module">
+  const summary = document.getElementById('summary');
+  const list = document.getElementById('list');
+  try {
+    const { runAll } = await import('../tests/all.js');
+    const results = await runAll();
+    for (const r of results) {
+      const li = document.createElement('li');
+      li.className = r.ok ? 'ok' : 'fail';
+      li.textContent = `${r.ok ? 'ok' : 'FAIL'} ${r.name} (${r.ms} ms)`;
+      if (!r.ok) {
+        const pre = document.createElement('pre');
+        pre.textContent = r.error;
+        li.appendChild(pre);
+      }
+      list.appendChild(li);
+    }
+    const failed = results.filter((r) => !r.ok).length;
+    summary.textContent = `${results.length - failed} passed, ${failed} failed`;
+    summary.className = failed ? 'fail' : 'ok';
+    window.__results = results;
+  } catch (err) {
+    summary.textContent = `load error: ${err && err.stack ? err.stack : err}`;
+    summary.className = 'fail';
+    window.__results = [{ name: 'load', ok: false, error: String(err) }];
+  }
+</script>
+</body>
+</html>
