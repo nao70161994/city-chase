@@ -6,6 +6,7 @@
   "description": "Asymmetric pursuit game on randomly generated city maps",
   "scripts": {
     "test": "node tests/run-node.js",
-    "sim": "node src/sim/cli.js"
+    "sim": "node src/sim/cli.js",
+    "export": "node src/ai/cli.js"
   }
 }

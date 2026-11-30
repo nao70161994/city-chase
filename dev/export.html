@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Chase data export</title>
+<style>
+  body { font: 14px/1.6 system-ui, sans-serif; margin: 16px; max-width: 640px; }
+  label { display: block; margin: 6px 0; }
+  input { width: 90px; }
+  button { margin: 8px 8px 8px 0; padding: 6px 12px; }
+  pre { background: #f6f8fa; padding: 8px; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>学習データの書き出し</h1>
+<p>ブラウザの中でデータを作り、ファイルとして保存します。内容は <code>docs/ai.md</code> の 6 章を参照。</p>
+<label>マップの数 <input id="count" type="number" value="5" min="1"></label>
+<label>1 マップあたりの対局数 <input id="games" type="number" value="4" min="1"></label>
+<label>駅の数 <input id="nodes" type="number" value="199" min="20"></label>
+<label>シード値 <input id="seed" type="number" value="1" min="0"></label>
+<button id="run" type="button">作成する</button>
+<pre id="out">未実行</pre>
+<div id="links"></div>
+<script type="module">
+  import { makeMaps, imitationData, parityData, toJsonLines } from '../src/ai/dataset.js';
+
+  const $ = (id) => document.getElementById(id);
+  const out = $('out');
+  const pause = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+  function offer(name, text) {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' }));
+    link.download = name;
+    link.textContent = `${name} (${Math.round(text.length / 1024)} KB)`;
+    link.style.display = 'block';
+    $('links').appendChild(link);
+  }
+
+  $('run').addEventListener('click', async () => {
+    $('run').disabled = true;
+    $('links').replaceChildren();
+    const started = performance.now();
+    try {
+      const seed = Number($('seed').value);
+      const gamesPerMap = Number($('games').value);
+      const maps = makeMaps({ seed, count: Number($('count').value), nodeCount: Number($('nodes').value) });
+      out.textContent = `マップ ${maps.length} 個を作成`;
+      await pause();
+      const parity = parityData({ maps: maps.slice(0, 3), seed });
+
+      // One map at a time so the page stays responsive.
+      const records = [];
+      for (let m = 0; m < maps.length; m++) {
+        const part = imitationData({ maps: [maps[m]], gamesPerMap, seed: seed + m });
+        for (const r of part) records.push({ ...r, m });
+        out.textContent = `マップ ${m + 1}/${maps.length}: 記録 ${records.length} 件`;
+        await pause();
+      }
+      offer('maps.json', JSON.stringify(maps));
+      offer('parity.json', JSON.stringify(parity));
+      offer('imitation.jsonl', toJsonLines(records));
+      out.textContent += `\n完了: ${Math.round((performance.now() - started) / 1000)} 秒`;
+      window.__export = { maps: maps.length, records: records.length, parityGames: parity.games.length };
+    } catch (err) {
+      out.textContent = `error: ${err && err.stack ? err.stack : err}`;
+      window.__export = { error: String(err) };
+    }
+    $('run').disabled = false;
+  });
+</script>
+</body>
+</html>

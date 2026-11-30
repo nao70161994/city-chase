@@ -3,5 +3,6 @@ import './engine.test.js';
 import './mapgen.test.js';
 import './playout.test.js';
 import './online.test.js';
+import './ai.test.js';
 
 export { runAll } from './harness.js';

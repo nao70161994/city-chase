@@ -19,6 +19,7 @@
 - [docs/rules.md](docs/rules.md): ルール仕様
 - [docs/engine.md](docs/engine.md): エンジン仕様
 - [docs/map-generation.md](docs/map-generation.md): マップ生成仕様
+- [docs/ai.md](docs/ai.md): AI 学習の設計(盤面の数値化は `src/ai/encode.js`、学習データの書き出しは `src/ai/dataset.js`)
 - [docs/online.md](docs/online.md): オンライン対戦の設計(サーバー側の部屋のロジックは `src/online/room.js`。サーバー本体 `server/` は下書きで、未デプロイ)
 
 ## 開発の前提
@@ -32,7 +33,10 @@
 npm test                      # テスト
 npm run sim                   # ボット同士の対戦(5 マップ × 40 局)
 node src/sim/cli.js 10 50 evade chase 199   # マップ数 局数 逃走者ボット 刑事ボット 駅数
+npm run export                # 学習データを data/ に書き出す(20 マップ × 10 局)
+node src/ai/cli.js 50 20 199 1              # マップ数 局数 駅数 シード
 ```
+学習データは、ブラウザの `dev/export.html` でも作れる。
 Node.js 18 以降で動く。
 
 ブラウザで開発ページを見る場合は、リポジトリの直下で静的サーバーを立てる。
