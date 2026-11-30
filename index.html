@@ -20,7 +20,7 @@
   <span class="spacer"></span>
   <button id="fit" type="button" title="全体を表示">全体</button>
   <button id="focus" type="button" title="自分の位置へ">現在地</button>
-  <button id="menu" type="button">新規</button>
+  <button id="menu" type="button" title="メニュー" aria-label="メニュー">≡</button>
 </header>
 
 <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="マップ">
@@ -32,34 +32,56 @@
 <section id="panel" aria-live="polite"></section>
 
 <div id="setup" class="overlay">
-  <form id="setup-form">
+  <div class="card">
     <h1>City Chase</h1>
-    <p class="lead">逃走者1人を刑事5人が追う追跡ゲーム。相手は CPU です。</p>
-    <fieldset>
-      <legend>あなたの役割</legend>
-      <label><input type="radio" name="role" value="fugitive" checked> 逃走者</label>
-      <label><input type="radio" name="role" value="detectives"> 刑事(5人を操作)</label>
-    </fieldset>
-    <label class="row">マップの大きさ
-      <select name="nodes">
-        <option value="60">小(60 駅)</option>
-        <option value="120" selected>中(120 駅)</option>
-        <option value="199">大(199 駅)</option>
-      </select>
-    </label>
-    <label class="row">CPU の強さ
-      <select name="level">
-        <option value="easy">やさしい</option>
-        <option value="normal">ふつう</option>
-        <option value="hard" selected>つよい</option>
-      </select>
-    </label>
-    <label class="row">シード値
-      <input name="seed" type="number" min="0" max="999999999" inputmode="numeric">
-    </label>
-    <button type="submit" class="primary">はじめる</button>
+    <p class="lead">逃走者1人を刑事5人が追う追跡ゲーム。</p>
+    <div class="tabs">
+      <button type="button" data-tab="cpu" class="on">CPU と対戦</button>
+      <button type="button" data-tab="online">オンライン</button>
+    </div>
+
+    <form id="setup-form">
+      <fieldset>
+        <legend>あなたの役割</legend>
+        <label><input type="radio" name="role" value="fugitive" checked> 逃走者</label>
+        <label><input type="radio" name="role" value="detectives"> 刑事(5人を操作)</label>
+      </fieldset>
+      <label class="row">マップの大きさ
+        <select name="nodes">
+          <option value="60">小(60 駅)</option>
+          <option value="120" selected>中(120 駅)</option>
+          <option value="199">大(199 駅)</option>
+        </select>
+      </label>
+      <label class="row">CPU の強さ
+        <select name="level">
+          <option value="easy">やさしい</option>
+          <option value="normal">ふつう</option>
+          <option value="hard" selected>つよい</option>
+        </select>
+      </label>
+      <label class="row">シード値
+        <input name="seed" type="number" min="0" max="999999999" inputmode="numeric">
+      </label>
+      <button type="submit" class="primary">はじめる</button>
+    </form>
+
+    <div id="online-area" hidden>
+      <form id="online-form">
+        <label class="row">名前
+          <input name="name" type="text" maxlength="16" autocomplete="nickname">
+        </label>
+        <label class="row">部屋コード
+          <input name="code" type="text" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="空欄で新しい部屋">
+        </label>
+        <button type="submit" class="primary">部屋に入る</button>
+      </form>
+      <div id="lobby" hidden></div>
+      <p id="online-note" class="hint" role="status"></p>
+    </div>
+
     <p class="links"><a href="dev/tests.html">テスト</a> · <a href="dev/sim.html">対戦シミュレーション</a></p>
-  </form>
+  </div>
 </div>
 
 <script type="module" src="src/ui/app.js"></script>

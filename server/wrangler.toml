@@ -1,0 +1,13 @@
+# Cloudflare Workers configuration for the online server (draft, not yet deployed).
+# Deploy from this folder with: npx wrangler deploy
+name = "city-chase"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "RoomObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomObject"]

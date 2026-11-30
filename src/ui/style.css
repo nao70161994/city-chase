@@ -150,9 +150,11 @@ table.team tr.sel td:first-child { font-weight: 700; text-decoration: underline;
   z-index: 10;
 }
 .overlay[hidden] { display: none; }
-#setup-form {
+.card {
   width: 100%;
   max-width: 360px;
+  max-height: 100%;
+  overflow-y: auto;
   background: var(--panel);
   border-radius: 14px;
   padding: 18px;
@@ -160,9 +162,24 @@ table.team tr.sel td:first-child { font-weight: 700; text-decoration: underline;
   flex-direction: column;
   gap: 12px;
 }
-#setup-form h1 { margin: 0; font-size: 22px; }
-#setup-form .lead { margin: 0; color: var(--muted); }
-#setup-form fieldset { border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 6px; margin: 0; }
-#setup-form .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-#setup-form select, #setup-form input[type="number"] { min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; width: 160px; }
-#setup-form .links { margin: 0; font-size: 12px; text-align: center; }
+.card h1 { margin: 0; font-size: 22px; }
+.card .lead { margin: 0; color: var(--muted); }
+.card form, .card #online-area, .card #lobby { display: flex; flex-direction: column; gap: 12px; }
+.card [hidden] { display: none !important; }
+.card fieldset { border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.card .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.card select, .card input[type="number"], .card input[type="text"] { min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; width: 160px; }
+.card .links { margin: 0; font-size: 12px; text-align: center; }
+.card .hint { margin: 0; color: var(--muted); font-size: 13px; min-height: 1em; }
+.card .tabs { display: flex; gap: 6px; }
+.card .tabs button { flex: 1; }
+.card .buttons { display: flex; gap: 6px; }
+.card .code { margin: 0; }
+.card .code strong { font-size: 20px; letter-spacing: 0.12em; margin-left: 6px; }
+.card .players { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 8px; }
+.card .players li { padding: 6px 10px; display: flex; justify-content: space-between; gap: 8px; }
+.card .players li + li { border-top: 1px solid var(--line); }
+.card .players li.me { font-weight: 700; }
+.card .players span { color: var(--muted); font-weight: 400; font-size: 12px; }
+button:disabled { opacity: 0.45; cursor: default; }
+#panel .notice { color: #cf222e; margin-bottom: 6px; }

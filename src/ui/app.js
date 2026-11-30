@@ -4,6 +4,7 @@ import { newGame, legalActions, apply, observe, sideToMove, roundLimit } from '.
 import { generateMap } from '../mapgen/generate.js';
 import { createRng, deriveSeed } from '../engine/rng.js';
 import { BOTS } from '../bots/bots.js';
+import { setupOnline } from './online.js';
 
 const SCALE = 1000;
 const MAP_W = (4 / 3) * SCALE;
@@ -42,6 +43,9 @@ const game = {
   useDouble: false,
   busy: false,
   timer: 0,
+  online: false, // true while the state comes from a server
+  spectator: false,
+  notice: '', // last error from the server
 };
 
 const viewBox = { x: 0, y: 0, w: MAP_W, h: MAP_H };
@@ -68,14 +72,36 @@ function startGame({ role, nodes, seed, level }) {
   game.pending = null;
   game.useDouble = false;
   game.busy = false;
+  game.online = false;
+  game.spectator = false;
+  game.notice = '';
   drawMap(map);
   fitView();
   advance();
   if (role === 'fugitive') focusOn(game.state.fugitive.pos);
 }
 
+/** A state arrived from the server. `fresh` marks the first state of a new game. */
+function onlineState(state, side, fresh) {
+  clearTimeout(game.timer);
+  game.online = true;
+  game.spectator = side === null;
+  game.role = side === 'fugitive' ? 'fugitive' : 'detectives';
+  game.state = state;
+  game.notice = '';
+  if (fresh) {
+    game.pending = null;
+    game.useDouble = false;
+    drawMap(state.map);
+    fitView();
+  }
+  if (sideToMove(state) !== game.role) game.pending = null;
+  advance();
+  if (fresh && side === 'fugitive') focusOn(state.fugitive.pos);
+}
+
 function humanToMove() {
-  return game.state.phase !== 'over' && sideToMove(game.state) === game.role && !game.busy;
+  return game.state.phase !== 'over' && sideToMove(game.state) === game.role && !game.busy && !game.spectator;
 }
 
 /** Called after every state change: redraw, then let the bot move if it is its turn. */
@@ -88,7 +114,7 @@ function advance() {
   }
   game.busy = side !== null && side !== game.role;
   render();
-  if (!game.busy) return;
+  if (!game.busy || game.online) return; // online: the other side is a remote player
   game.timer = setTimeout(() => {
     const bot = BOTS[LEVELS[game.level][side]];
     const action = bot(observe(state, side), legalActions(state), game.botRng);
@@ -124,9 +150,16 @@ function commit(to, ticket) {
     game.role === 'fugitive'
       ? { by: 'fugitive', to, ticket, ...(game.useDouble && state.phase === 'fugitive' ? { double: true } : {}) }
       : { by: 'detective', index: game.selected, to, ticket };
-  game.state = apply(state, action);
   game.pending = null;
   game.useDouble = false;
+  if (game.online) {
+    // The server applies the move and sends the new state back.
+    game.busy = true;
+    online.sendAction(action);
+    render();
+    return;
+  }
+  game.state = apply(state, action);
   advance();
 }
 
@@ -253,6 +286,7 @@ function statusLine(state) {
     const who = state.winner === 'fugitive' ? '逃走者の勝ち' : '刑事の勝ち';
     return `<div class="status ${won ? 'win' : 'lose'}">${who}。${END_TEXT[state.endReason]}。</div>`;
   }
+  if (game.spectator) return '<div class="status">観戦中</div>';
   if (game.busy) return '<div class="status">相手が動いています…</div>';
   if (game.role === 'fugitive') {
     const second = state.phase === 'fugitiveSecond' ? '(ダブルムーブの2回目)' : '';
@@ -265,6 +299,7 @@ function renderPanel(view) {
   const state = game.state;
   const f = view.fugitive;
   const parts = [statusLine(state)];
+  if (game.notice) parts.push(`<div class="notice">${game.notice}</div>`);
 
   if (game.pending) {
     const buttons = game.pending.tickets
@@ -278,8 +313,10 @@ function renderPanel(view) {
 
   if (state.phase === 'over') {
     parts.push(
-      '<div class="group"><button type="button" class="primary" data-again="1">もう一度</button>' +
-        `<span class="label">シード ${game.seed}</span></div>`,
+      game.online
+        ? '<div class="group"><button type="button" class="primary" data-again="1">待合室へ</button></div>'
+        : '<div class="group"><button type="button" class="primary" data-again="1">もう一度</button>' +
+            `<span class="label">シード ${game.seed}</span></div>`,
     );
   } else if (game.role === 'fugitive' && humanToMove() && state.phase === 'fugitive' && f.tickets.double > 0) {
     parts.push(
@@ -460,15 +497,30 @@ svg.addEventListener(
 const setup = $('setup');
 const form = $('setup-form');
 
+const online = setupOnline({
+  onGame: onlineState,
+  onNotice: (text) => {
+    if (!game.online || !game.state) return;
+    game.notice = text;
+    game.busy = sideToMove(game.state) !== game.role; // a rejected move: let the player try again
+    render();
+  },
+  onLeave: () => {
+    game.online = false;
+  },
+});
+
 function openSetup() {
   // A fresh seed for each new game; picking a seed is not game logic.
   form.elements.seed.value = String(Math.floor(Math.random() * 1000000));
+  if (online.active()) online.showLobby();
   setup.hidden = false;
 }
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(form);
+  if (online.active()) online.leave();
   setup.hidden = true;
   startGame({
     role: data.get('role'),

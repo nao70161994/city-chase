@@ -19,6 +19,7 @@
 - [docs/rules.md](docs/rules.md): ルール仕様
 - [docs/engine.md](docs/engine.md): エンジン仕様
 - [docs/map-generation.md](docs/map-generation.md): マップ生成仕様
+- [docs/online.md](docs/online.md): オンライン対戦の設計(サーバー側の部屋のロジックは `src/online/room.js`。サーバー本体 `server/` は下書きで、未デプロイ)
 
 ## 開発の前提
 - コードは、ビルド不要の JavaScript(ES モジュール)。外部ライブラリなし。`npm install` は不要。

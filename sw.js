@@ -2,7 +2,7 @@
 // Network first, so a new version is picked up whenever the device is online;
 // the cache is only a fallback. Bump VERSION when the file list changes.
 
-const VERSION = 'city-chase-v1';
+const VERSION = 'city-chase-v2';
 const FILES = [
   './',
   'index.html',
@@ -12,7 +12,11 @@ const FILES = [
   'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png',
   'src/ui/app.js',
+  'src/ui/online.js',
   'src/ui/style.css',
+  'src/online/room.js',
+  'src/online/config.js',
+  'src/online/loopback.js',
   'src/engine/game.js',
   'src/engine/graph.js',
   'src/engine/rng.js',
