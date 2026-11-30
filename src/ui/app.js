@@ -3,7 +3,7 @@
 import { newGame, legalActions, apply, observe, sideToMove, roundLimit } from '../engine/game.js';
 import { generateMap } from '../mapgen/generate.js';
 import { createRng, deriveSeed } from '../engine/rng.js';
-import { chaseBot, evadeBot } from '../bots/bots.js';
+import { BOTS } from '../bots/bots.js';
 
 const SCALE = 1000;
 const MAP_W = (4 / 3) * SCALE;
@@ -13,6 +13,12 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const DETECTIVE_COLORS = ['#2563eb', '#0d9488', '#ea580c', '#9333ea', '#be123c'];
 const TICKET_NAMES = { taxi: 'タクシー', bus: 'バス', metro: '地下鉄', black: 'ブラック' };
 const TICKET_SHORT = { taxi: 'T', bus: 'B', metro: 'M', black: '黒' };
+// CPU strength: which bot plays each side.
+const LEVELS = {
+  easy: { fugitive: 'evade', detectives: 'chase' },
+  normal: { fugitive: 'hide', detectives: 'hunt' },
+  hard: { fugitive: 'search', detectives: 'ambush' },
+};
 const END_TEXT = {
   captured: '逃走者が捕まりました',
   fugitiveStuck: '逃走者が動けなくなりました',
@@ -28,6 +34,7 @@ const panel = $('panel');
 const game = {
   state: null,
   role: 'fugitive',
+  level: 'hard',
   seed: 0,
   botRng: null,
   selected: 0, // detective being moved by the human
@@ -50,10 +57,11 @@ const px = (node) => ({ x: node.x * SCALE, y: node.y * SCALE });
 
 // ---------------------------------------------------------------- game flow
 
-function startGame({ role, nodes, seed }) {
+function startGame({ role, nodes, seed, level }) {
   clearTimeout(game.timer);
   const map = generateMap(seed, { nodeCount: nodes });
   game.role = role;
+  game.level = LEVELS[level] ? level : 'hard';
   game.seed = seed;
   game.state = newGame(map, {}, deriveSeed(seed, 7));
   game.botRng = createRng(deriveSeed(seed, 8));
@@ -82,7 +90,7 @@ function advance() {
   render();
   if (!game.busy) return;
   game.timer = setTimeout(() => {
-    const bot = side === 'fugitive' ? evadeBot : chaseBot;
+    const bot = BOTS[LEVELS[game.level][side]];
     const action = bot(observe(state, side), legalActions(state), game.botRng);
     game.state = apply(state, action);
     advance();
@@ -466,6 +474,7 @@ form.addEventListener('submit', (event) => {
     role: data.get('role'),
     nodes: Number(data.get('nodes')),
     seed: Number(data.get('seed')) || 0,
+    level: data.get('level'),
   });
 });
 
@@ -486,6 +495,7 @@ if (query.has('seed')) {
     role: query.get('role') === 'detectives' ? 'detectives' : 'fugitive',
     nodes: Number(query.get('nodes')) || 120,
     seed: Number(query.get('seed')) || 0,
+    level: query.get('level') || 'hard',
   });
 } else {
   fitView();

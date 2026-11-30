@@ -41,6 +41,7 @@ test('playout: invariants hold in random and heuristic games', () => {
     ['evade', 'chase'],
     ['random', 'chase'],
     ['evade', 'random'],
+    ['hide', 'hunt'],
   ];
   for (const mapSeed of [1, 2]) {
     const map = generateMap(mapSeed, { nodeCount: 120 });
@@ -56,6 +57,24 @@ test('playout: invariants hold in random and heuristic games', () => {
         assert(result.winner === 'fugitive' || result.winner === 'detectives', 'game has a winner');
       }
     }
+  }
+});
+
+test('playout: searching bots play legal games', () => {
+  const map = generateMap(4, { nodeCount: 60 });
+  for (const [fugitive, detective] of [
+    ['search', 'chase'],
+    ['hide', 'ambush'],
+    ['search', 'ambush'],
+  ]) {
+    const result = playGame({
+      map,
+      seed: 9,
+      fugitiveBot: BOTS[fugitive],
+      detectiveBot: BOTS[detective],
+      onState: checkInvariants,
+    });
+    assert(result.winner !== null, `${fugitive} vs ${detective} has a winner`);
   }
 });
 
