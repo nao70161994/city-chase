@@ -97,11 +97,20 @@ export function setupOnline({ onGame, onNotice, onLeave }) {
   }
 
   function connect(roomCode, name) {
+    if (conn) return;
     code = roomCode;
+    form.elements.code.value = code;
     note.textContent = '接続しています…';
-    const transport = server === 'loopback' ? openLoopback(code) : openSocket(server, code);
+    let transport;
+    try {
+      transport = server === 'loopback' ? openLoopback(code) : openSocket(server, code);
+    } catch {
+      leave('接続できませんでした。同じ部屋コードで入り直せます。');
+      return;
+    }
     conn = transport;
-    transport.onopen = () => transport.send({ type: 'join', name, token: loadToken(code) });
+    me = null;
+    transport.onopen = () => transport.send({ type: 'join', name, token: loadToken(roomCode) });
     transport.onmessage = (message) => {
       if (conn === transport) receive(message);
     };
@@ -134,6 +143,7 @@ export function setupOnline({ onGame, onNotice, onLeave }) {
         fresh = false;
         break;
       case 'error':
+        if (me === null) return leave(message.message);
         note.textContent = message.message;
         onNotice(message.message);
         break;
@@ -147,8 +157,9 @@ export function setupOnline({ onGame, onNotice, onLeave }) {
     lobbyEl.hidden = false;
     const mine = lobby.players.find((p) => p.id === me);
     const host = !!mine && mine.host;
-    const fugitives = lobby.players.filter((p) => p.side === 'fugitive').length;
-    const detectives = lobby.players.filter((p) => p.side === 'detectives').length;
+    const connected = lobby.players.filter((p) => p.connected);
+    const fugitives = connected.filter((p) => p.side === 'fugitive').length;
+    const detectives = connected.filter((p) => p.side === 'detectives').length;
     const ready = fugitives === 1 && detectives >= 1;
 
     const players = lobby.players

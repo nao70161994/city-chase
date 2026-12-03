@@ -13,6 +13,8 @@ export function createRng(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
   return {
+    /** Independent generator at the same point in the sequence. */
+    copy: () => createRng(a),
     /** float in [0, 1) */
     next,
     /** integer in [0, n) */

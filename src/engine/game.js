@@ -44,7 +44,7 @@ export function newGame(map, configOverrides = {}, seed = 0) {
         const belief = map.starts.filter(
           (s) => !detectives.includes(s) && detectives.every((d) => dist[s][d] >= minDist),
         );
-        return createState(map, config, { fugitive, detectives, belief, startDistance: minDist });
+        return beginFugitive(createState(map, config, { fugitive, detectives, belief, startDistance: minDist }));
       }
     }
   }
@@ -199,6 +199,12 @@ function beginDetectives(state) {
   return state;
 }
 
+function beginFugitive(state) {
+  state.phase = 'fugitive';
+  if (fugitiveActions(state).length === 0) return finish(state, 'detectives', 'fugitiveStuck');
+  return state;
+}
+
 function applyDetective(state, action) {
   const d = state.detectives[action.index];
   d.tickets[action.ticket]--;
@@ -213,9 +219,7 @@ function applyDetective(state, action) {
   if (detectiveActions(state).length > 0) return state;
   if (state.round >= roundLimit(state.config)) return finish(state, 'fugitive', 'survived');
   state.round++;
-  state.phase = 'fugitive';
-  if (fugitiveActions(state).length === 0) return finish(state, 'detectives', 'fugitiveStuck');
-  return state;
+  return beginFugitive(state);
 }
 
 /**

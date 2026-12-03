@@ -88,39 +88,53 @@ export function makeHuntBot(weights = {}) {
     const { any, adj } = getGraph(view.map);
     const belief = view.belief;
     const positions = view.detectives.map((d) => d.pos);
+    const occupied = new Set(positions);
     const initial = view.config.detectiveTickets;
+    const distancesWithout = new Map();
+    const positionScores = new Map();
 
-    const evaluate = (pos, mover) => {
-      const occupied = new Set(pos);
+    const evaluate = (to, mover) => {
+      const from = positions[mover];
+      const key = mover * any.length + to;
+      if (positionScores.has(key)) return positionScores.get(key);
+      if (!distancesWithout.has(mover)) {
+        const nearest = new Int16Array(any.length).fill(99);
+        for (let i = 0; i < positions.length; i++) {
+          if (i === mover) continue;
+          const fromDetective = dist[positions[i]];
+          for (let j = 0; j < nearest.length; j++) nearest[j] = Math.min(nearest[j], fromDetective[j]);
+        }
+        distancesWithout.set(mover, nearest);
+      }
+      const other = distancesWithout.get(mover);
+      const fromDestination = dist[to];
+      const isOccupied = (node) => node === to || (node !== from && occupied.has(node));
       let room = 0;
       let gap = 0;
       let mean = 0;
       for (const b of belief) {
-        mean += dist[pos[mover]][b];
-        if (occupied.has(b)) continue; // captured there, or ruled out
+        mean += fromDestination[b];
+        if (isOccupied(b)) continue; // captured there, or ruled out
         if (w.room) {
           let best = 0;
           for (const q of any[b]) {
-            if (occupied.has(q)) continue;
-            let nearest = 99;
-            for (const p of pos) if (dist[p][q] < nearest) nearest = dist[p][q];
+            if (isOccupied(q)) continue;
+            const nearest = Math.min(other[q], fromDestination[q]);
             if (nearest > best) best = nearest;
           }
           room += Math.min(best, 4);
         }
-        let nearest = 99;
-        for (const p of pos) if (dist[p][b] < nearest) nearest = dist[p][b];
-        gap += nearest;
+        gap += Math.min(other[b], fromDestination[b]);
       }
-      return (w.room * room + w.gap * gap + w.mean * mean) / belief.length;
+      const score = (w.room * room + w.gap * gap + w.mean * mean) / belief.length;
+      positionScores.set(key, score);
+      return score;
     };
 
     let best = null;
     let bestScore = Infinity;
     for (const a of actions) {
-      const pos = positions.slice();
-      pos[a.index] = a.to;
-      let score = evaluate(pos, a.index);
+      let score = evaluate(a.to, a.index);
 
       const tickets = { ...view.detectives[a.index].tickets };
       tickets[a.ticket]--;

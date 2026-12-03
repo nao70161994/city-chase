@@ -15,14 +15,16 @@ export function playGame({ map, config = {}, seed = 0, fugitiveBot, detectiveBot
   let state = newGame(map, config, deriveSeed(seed, 0));
   const fugitiveRng = createRng(deriveSeed(seed, 1));
   const detectiveRng = createRng(deriveSeed(seed, 2));
+  const publicHistory = detectiveBot.needsPublicHistory ? [] : null;
   if (onState) onState(state);
   for (let step = 0; state.phase !== 'over'; step++) {
     if (step > MAX_STEPS) throw new Error('game did not terminate');
     const side = sideToMove(state);
     const actions = legalActions(state);
     const view = observe(state, side);
+    if (publicHistory) publicHistory.push(side === 'detectives' ? view : observe(state, 'detectives'));
     const action =
-      side === 'fugitive' ? fugitiveBot(view, actions, fugitiveRng) : detectiveBot(view, actions, detectiveRng);
+      side === 'fugitive' ? fugitiveBot(view, actions, fugitiveRng) : detectiveBot(view, actions, detectiveRng, publicHistory);
     state = apply(state, action);
     if (onState) onState(state);
   }

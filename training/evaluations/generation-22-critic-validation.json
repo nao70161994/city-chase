@@ -1,0 +1,215 @@
+{
+  "generation": 22,
+  "strategies": {
+    "fugitive": "hybrid",
+    "detectives": "critic"
+  },
+  "protocol": 1,
+  "split": "validation",
+  "full": false,
+  "maps": [
+    {
+      "mapSeed": 1073741824,
+      "nodeCount": 60,
+      "games": 3,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 3
+      }
+    },
+    {
+      "mapSeed": 1073741825,
+      "nodeCount": 120,
+      "games": 3,
+      "fugitive": {
+        "modelWins": 1,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 2
+      }
+    },
+    {
+      "mapSeed": 1073741826,
+      "nodeCount": 199,
+      "games": 3,
+      "fugitive": {
+        "modelWins": 3,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 2
+      }
+    },
+    {
+      "mapSeed": 1073741827,
+      "nodeCount": 60,
+      "games": 3,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 3
+      }
+    },
+    {
+      "mapSeed": 1073741828,
+      "nodeCount": 120,
+      "games": 3,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 3
+      }
+    },
+    {
+      "mapSeed": 1073741829,
+      "nodeCount": 199,
+      "games": 3,
+      "fugitive": {
+        "modelWins": 1,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 3
+      }
+    },
+    {
+      "mapSeed": 1073741830,
+      "nodeCount": 60,
+      "games": 3,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 3
+      }
+    },
+    {
+      "mapSeed": 1073741831,
+      "nodeCount": 120,
+      "games": 3,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 3
+      }
+    },
+    {
+      "mapSeed": 1073741832,
+      "nodeCount": 199,
+      "games": 3,
+      "fugitive": {
+        "modelWins": 2,
+        "baselineWins": 2
+      },
+      "detectives": {
+        "modelWins": 1,
+        "baselineWins": 1
+      }
+    },
+    {
+      "mapSeed": 1073741833,
+      "nodeCount": 60,
+      "games": 3,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 3
+      }
+    },
+    {
+      "mapSeed": 1073741834,
+      "nodeCount": 120,
+      "games": 3,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 2,
+        "baselineWins": 3
+      }
+    },
+    {
+      "mapSeed": 1073741835,
+      "nodeCount": 199,
+      "games": 3,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 2
+      }
+    }
+  ],
+  "sides": {
+    "fugitive": {
+      "games": 36,
+      "baselineWins": 5,
+      "modelWins": 7,
+      "baselineWinRate": 0.1388888888888889,
+      "modelWinRate": 0.19444444444444445,
+      "difference": 0.05555555555555555,
+      "differenceCI95": [
+        -0.05555555555555555,
+        0.16666666666666666
+      ],
+      "baselineMilliseconds": {
+        "decisions": 385,
+        "median": 23.719217999998364,
+        "p95": 62.43213500000002
+      },
+      "modelMilliseconds": {
+        "decisions": 479,
+        "median": 99.20609400000103,
+        "p95": 228.18395800000053
+      }
+    },
+    "detectives": {
+      "games": 36,
+      "baselineWins": 31,
+      "modelWins": 33,
+      "baselineWinRate": 0.8611111111111112,
+      "modelWinRate": 0.9166666666666666,
+      "difference": 0.05555555555555555,
+      "differenceCI95": [
+        -0.027777777777777776,
+        0.1388888888888889
+      ],
+      "baselineMilliseconds": {
+        "decisions": 1612,
+        "median": 38.19734400000016,
+        "p95": 110.84635399999388
+      },
+      "modelMilliseconds": {
+        "decisions": 1565,
+        "median": 107.05885399999897,
+        "p95": 256.78687400000126
+      }
+    }
+  },
+  "passed": false
+}

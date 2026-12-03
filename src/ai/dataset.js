@@ -59,6 +59,8 @@ export function imitationData(options = {}) {
 export function parityData({ maps, gamesPerMap = 3, seed = 1, featureSamples = 6 } = {}) {
   const games = [];
   const samples = [];
+  const sampled = { fugitive: 0, detectives: 0 };
+  const decisions = { fugitive: 0, detectives: 0 };
   maps.forEach((map, m) => {
     for (let g = 0; g < gamesPerMap; g++) {
       const gameSeed = deriveSeed(deriveSeed(seed, 100 + m), g);
@@ -69,11 +71,18 @@ export function parityData({ maps, gamesPerMap = 3, seed = 1, featureSamples = 6
       let step = 0;
       while (state.phase !== 'over') {
         const side = sideToMove(state);
-        if (samples.length < featureSamples && step % 7 === 3) {
+        const actionsForStep = legalActions(state);
+        const quota = side === 'fugitive' ? Math.ceil(featureSamples / 2) : Math.floor(featureSamples / 2);
+        const decision = decisions[side]++;
+        if (sampled[side] < quota && decision % 3 === 0) {
           const view = observe(state, side);
-          samples.push({ m, side, record: rawRecord(view, side), ...features(view, side) });
+          samples.push({
+            m, game: games.length, step, side, record: rawRecord(view, side),
+            la: encodeActions(actionsForStep), ...features(view, side),
+          });
+          sampled[side]++;
         }
-        const action = rng.pick(legalActions(state));
+        const action = rng.pick(actionsForStep);
         actions.push(action);
         state = apply(state, action);
         digests.push(digest(state));

@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node tests/run-node.js",
     "sim": "node src/sim/cli.js",
-    "export": "node src/ai/cli.js"
+    "export": "node src/ai/cli.js",
+    "selfplay": "node src/ai/selfplay-cli.js"
   }
 }

@@ -4,7 +4,6 @@
 
 import { newGame, legalActions, apply, observe, sideToMove, DEFAULT_CONFIG } from '../engine/game.js';
 import { generateMap } from '../mapgen/generate.js';
-import { deriveSeed } from '../engine/rng.js';
 
 export const PROTOCOL = 1;
 export const MAX_PLAYERS = 8;
@@ -60,16 +59,22 @@ export class Room {
     if (!player) return;
     player.conn = null;
     if (!this.playing()) {
-      // Nobody waits for a seat in the lobby; during a game the seat is kept.
-      this.players = this.players.filter((p) => p !== player);
-      if (this.hostId === player.id) this.hostId = this.players.length ? this.players[0].id : null;
+      this.removeDisconnectedPlayers();
     }
     this.broadcastLobby();
+  }
+
+  removeDisconnectedPlayers() {
+    this.players = this.players.filter((p) => p.conn !== null);
+    if (!this.players.some((p) => p.id === this.hostId)) {
+      this.hostId = this.players[0]?.id ?? null;
+    }
   }
 
   // ------------------------------------------------------------ handlers
 
   join(connId, message) {
+    if (!this.playing()) this.removeDisconnectedPlayers();
     let player = message.token ? this.players.find((p) => p.token === message.token) : null;
     if (player) {
       player.conn = connId; // reconnect: the newest connection wins
@@ -109,14 +114,17 @@ export class Room {
   start(player) {
     if (player.id !== this.hostId) return this.error(player.conn, 'ホストだけが開始できます');
     if (this.playing()) return this.error(player.conn, 'すでに対局中です');
-    const fugitives = this.players.filter((p) => p.side === 'fugitive').length;
-    const detectives = this.players.filter((p) => p.side === 'detectives').length;
+    const connected = this.players.filter((p) => p.conn !== null);
+    const fugitives = connected.filter((p) => p.side === 'fugitive').length;
+    const detectives = connected.filter((p) => p.side === 'detectives').length;
     if (fugitives !== 1 || detectives < 1) return this.error(player.conn, '逃走者1人と刑事1人以上が必要です');
 
+    this.removeDisconnectedPlayers();
     const seed = this.makeSeed() >>> 0;
+    const placementSeed = this.makeSeed() >>> 0;
     const nodes = this.settings.nodes;
     const map = generateMap(seed, { nodeCount: nodes });
-    this.game = { seed, nodes, state: newGame(map, {}, deriveSeed(seed, 7)) };
+    this.game = { seed, nodes, state: newGame(map, {}, placementSeed) };
     this.broadcastLobby();
     for (const p of this.players) {
       this.sendStart(p);
@@ -143,13 +151,16 @@ export class Room {
       return this.error(player.conn, 'その手は指せません');
     }
     for (const p of this.players) this.sendState(p);
-    if (this.game.state.phase === 'over') this.broadcastLobby();
+    if (!this.playing()) {
+      this.removeDisconnectedPlayers();
+      this.broadcastLobby();
+    }
   }
 
   reset(player) {
     if (player.id !== this.hostId) return this.error(player.conn, 'ホストだけが戻せます');
     this.game = null;
-    this.players = this.players.filter((p) => p.conn !== null);
+    this.removeDisconnectedPlayers();
     this.broadcastLobby();
   }
 

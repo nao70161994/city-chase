@@ -1,5 +1,5 @@
 import { test, assert, equal, throws } from './harness.js';
-import { createState, legalActions, apply, observe, DEFAULT_CONFIG } from '../src/engine/game.js';
+import { createState, newGame, legalActions, apply, observe, DEFAULT_CONFIG } from '../src/engine/game.js';
 
 // A line of five stations: taxi 0-1-2-3-4, bus 0-2-4, metro 0-4.
 const LINE = {
@@ -25,6 +25,16 @@ test('engine: initial tickets follow the rulebook defaults', () => {
   equal(s.detectives[0].tickets, { taxi: 10, bus: 8, metro: 4 });
   equal(DEFAULT_CONFIG.revealMoves, [3, 8, 13, 18, 24]);
   equal(s.phase, 'fugitive');
+});
+
+test('engine: a new game ends when the fugitive has no opening move', () => {
+  const s = newGame({ ...LINE, starts: [0, 1, 2, 3, 4] }, {
+    detectives: 1,
+    fugitiveTickets: { taxi: 0, bus: 0, metro: 0 },
+    blackTickets: 0,
+  });
+  equal([s.round, s.phase, s.winner, s.endReason], [1, 'over', 'detectives', 'fugitiveStuck']);
+  equal(legalActions(s), []);
 });
 
 test('engine: fugitive moves first and spends a ticket', () => {

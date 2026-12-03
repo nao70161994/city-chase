@@ -5,9 +5,10 @@ import { createRng } from '../src/engine/rng.js';
 import { BOTS } from '../src/bots/bots.js';
 
 /** A room wired to in-memory inboxes instead of sockets. */
-function setup(seed = 42) {
+function setup(placementSeed = 17) {
   const inbox = new Map(); // connId -> messages received
   let tokens = 0;
+  let seedDraws = 0;
   const deps = {
     send: (connId, message) => {
       if (!inbox.has(connId)) inbox.set(connId, []);
@@ -15,7 +16,7 @@ function setup(seed = 42) {
       inbox.get(connId).push(JSON.parse(JSON.stringify(message)));
     },
     makeToken: () => `token-${++tokens}`,
-    makeSeed: () => seed,
+    makeSeed: () => seedDraws++ % 2 === 0 ? 42 : placementSeed,
   };
   const room = new Room({ code: 'TEST', ...deps });
   const last = (connId, type) => [...(inbox.get(connId) || [])].reverse().find((m) => m.type === type);
@@ -23,8 +24,8 @@ function setup(seed = 42) {
 }
 
 /** Two players seated and a game started on a small map. */
-function startedGame() {
-  const ctx = setup();
+function startedGame(placementSeed) {
+  const ctx = setup(placementSeed);
   const { room } = ctx;
   room.handle('a', { type: 'join', name: 'Alice' });
   room.handle('b', { type: 'join', name: 'Bob' });
@@ -84,6 +85,34 @@ test('online: starting sends the seed and a per-side view', () => {
   const state = clientState(start, detectiveView);
   equal(state.map.nodes.length, 60);
   equal(sideToMove(state), 'fugitive');
+});
+
+test('online: a fixed public map seed permits different private placements', () => {
+  const first = startedGame(17);
+  const second = startedGame(18);
+  equal(first.last('b', 'start'), second.last('b', 'start'));
+  assert(first.room.game.state.fugitive.pos !== second.room.game.state.fugitive.pos, 'private draw changes placement');
+});
+
+test('online: a finished game frees disconnected seats and transfers the host', () => {
+  const { room, last, deps } = startedGame();
+  // Restore a saved board just before a detective captures the fugitive.
+  const saved = room.toJSON();
+  saved.game.state.phase = 'detectives';
+  const capture = legalActions({ ...saved.game.state, map: room.game.state.map })[0];
+  saved.game.state.fugitive = { ...saved.game.state.fugitive, pos: capture.to };
+  const resumed = Room.restore(saved, deps);
+  resumed.handle('b', { type: 'join', token: last('b', 'welcome').token });
+  resumed.handle('b', { type: 'action', action: capture });
+  equal(resumed.game.state.phase, 'over');
+  equal(last('b', 'lobby').players.map((p) => [p.id, p.host]), [[2, true]]);
+  resumed.handle('b', { type: 'start' });
+  equal(last('b', 'error').message, '逃走者1人と刑事1人以上が必要です');
+  resumed.handle('c', { type: 'join', name: 'Carol' });
+  resumed.handle('c', { type: 'side', side: 'fugitive' });
+  resumed.handle('b', { type: 'start' });
+  equal(resumed.game.state.phase, 'fugitive');
+  equal(resumed.players.map((p) => p.conn), ['b', 'c']);
 });
 
 test('online: only the side to move may act, and only legally', () => {

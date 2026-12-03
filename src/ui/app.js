@@ -44,6 +44,7 @@ const game = {
   busy: false,
   timer: 0,
   online: false, // true while the state comes from a server
+  disconnected: false,
   spectator: false,
   notice: '', // last error from the server
 };
@@ -62,17 +63,19 @@ const px = (node) => ({ x: node.x * SCALE, y: node.y * SCALE });
 // ---------------------------------------------------------------- game flow
 
 function startGame({ role, nodes, seed, level }) {
-  clearTimeout(game.timer);
   const map = generateMap(seed, { nodeCount: nodes });
+  const state = newGame(map, {}, deriveSeed(seed, 7));
+  clearTimeout(game.timer);
   game.role = role;
   game.level = LEVELS[level] ? level : 'hard';
   game.seed = seed;
-  game.state = newGame(map, {}, deriveSeed(seed, 7));
+  game.state = state;
   game.botRng = createRng(deriveSeed(seed, 8));
   game.pending = null;
   game.useDouble = false;
   game.busy = false;
   game.online = false;
+  game.disconnected = false;
   game.spectator = false;
   game.notice = '';
   drawMap(map);
@@ -85,6 +88,7 @@ function startGame({ role, nodes, seed, level }) {
 function onlineState(state, side, fresh) {
   clearTimeout(game.timer);
   game.online = true;
+  game.disconnected = false;
   game.spectator = side === null;
   game.role = side === 'fugitive' ? 'fugitive' : 'detectives';
   game.state = state;
@@ -101,7 +105,8 @@ function onlineState(state, side, fresh) {
 }
 
 function humanToMove() {
-  return game.state.phase !== 'over' && sideToMove(game.state) === game.role && !game.busy && !game.spectator;
+  return !game.disconnected && game.state.phase !== 'over' &&
+    sideToMove(game.state) === game.role && !game.busy && !game.spectator;
 }
 
 /** Called after every state change: redraw, then let the bot move if it is its turn. */
@@ -281,6 +286,7 @@ function chip(kind, text, extra = '') {
 }
 
 function statusLine(state) {
+  if (game.disconnected) return '<div class="status">オンライン対戦の接続が切れています</div>';
   if (state.phase === 'over') {
     const won = (state.winner === 'fugitive') === (game.role === 'fugitive');
     const who = state.winner === 'fugitive' ? '逃走者の勝ち' : '刑事の勝ち';
@@ -367,7 +373,7 @@ function renderPanel(view) {
 panel.addEventListener('click', (event) => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.dataset.ticket && game.pending) commit(game.pending.to, button.dataset.ticket);
+  if (button.dataset.ticket && game.pending && humanToMove()) commit(game.pending.to, button.dataset.ticket);
   else if (button.dataset.cancel) {
     game.pending = null;
     render();
@@ -496,6 +502,7 @@ svg.addEventListener(
 
 const setup = $('setup');
 const form = $('setup-form');
+const cpuNote = $('cpu-note');
 
 const online = setupOnline({
   onGame: onlineState,
@@ -506,23 +513,41 @@ const online = setupOnline({
     render();
   },
   onLeave: () => {
-    game.online = false;
+    if (!game.online) return;
+    game.disconnected = true;
+    game.pending = null;
+    game.useDouble = false;
+    online.showLobby();
+    render();
   },
 });
 
 function openSetup() {
   // A fresh seed for each new game; picking a seed is not game logic.
   form.elements.seed.value = String(Math.floor(Math.random() * 1000000));
-  if (online.active()) online.showLobby();
+  if (online.active() || game.disconnected) online.showLobby();
   setup.hidden = false;
+}
+
+function launchCpu({ role, nodes, seed, level }) {
+  cpuNote.hidden = true;
+  try {
+    startGame({ role, nodes, seed, level });
+  } catch {
+    setup.hidden = false;
+    online.showTab('cpu');
+    cpuNote.textContent = '対局を開始できませんでした。設定を変更してもう一度お試しください。';
+    cpuNote.hidden = false;
+    return;
+  }
+  if (online.active()) online.leave();
+  setup.hidden = true;
 }
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(form);
-  if (online.active()) online.leave();
-  setup.hidden = true;
-  startGame({
+  launchCpu({
     role: data.get('role'),
     nodes: Number(data.get('nodes')),
     seed: Number(data.get('seed')) || 0,
@@ -542,10 +567,11 @@ $('focus').addEventListener('click', () => {
 // Start directly from the URL: ?role=detectives&nodes=120&seed=42
 const query = new URLSearchParams(location.search);
 if (query.has('seed')) {
-  setup.hidden = true;
-  startGame({
+  const nodes = Number(query.get('nodes'));
+  const supported = [...form.elements.nodes.options].some((option) => Number(option.value) === nodes);
+  launchCpu({
     role: query.get('role') === 'detectives' ? 'detectives' : 'fugitive',
-    nodes: Number(query.get('nodes')) || 120,
+    nodes: supported ? nodes : Number(form.elements.nodes.value),
     seed: Number(query.get('seed')) || 0,
     level: query.get('level') || 'hard',
   });
