@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: JavaScript regression tests
+        run: npm test
+      - name: Browser regression tests
+        run: python3 tests/browser_smoke.py
+      - name: Python and JavaScript AI parity
+        run: |
+          fixture_dir="$(mktemp -d)"
+          for nodes in 60 120 199; do
+            (cd "$fixture_dir" && node "$GITHUB_WORKSPACE/src/ai/cli.js" 3 0 "$nodes" "$nodes")
+            python3 -m training.parity "$fixture_dir/data"
+          done

@@ -1,0 +1,683 @@
+{
+  "generation": 22,
+  "strategies": {
+    "fugitive": "hybrid",
+    "detectives": "countersearch"
+  },
+  "protocol": 1,
+  "split": "finalist",
+  "full": true,
+  "maps": [
+    {
+      "mapSeed": 3758096384,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096385,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096386,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 2,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 5,
+        "baselineWins": 5
+      }
+    },
+    {
+      "mapSeed": 3758096387,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096388,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 1,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096389,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 2,
+        "baselineWins": 2
+      },
+      "detectives": {
+        "modelWins": 5,
+        "baselineWins": 4
+      }
+    },
+    {
+      "mapSeed": 3758096390,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096391,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 5,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096392,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 1,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 5
+      }
+    },
+    {
+      "mapSeed": 3758096393,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096394,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096395,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 4,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 5,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096396,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096397,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 2,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096398,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 1,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096399,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096400,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 1,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096401,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 4,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 4,
+        "baselineWins": 5
+      }
+    },
+    {
+      "mapSeed": 3758096402,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 1,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096403,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 4,
+        "baselineWins": 5
+      }
+    },
+    {
+      "mapSeed": 3758096404,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 5,
+        "baselineWins": 2
+      },
+      "detectives": {
+        "modelWins": 5,
+        "baselineWins": 4
+      }
+    },
+    {
+      "mapSeed": 3758096405,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096406,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 1,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096407,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 1,
+        "baselineWins": 4
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 2
+      }
+    },
+    {
+      "mapSeed": 3758096408,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096409,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 2,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 5,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096410,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 1,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 4,
+        "baselineWins": 5
+      }
+    },
+    {
+      "mapSeed": 3758096411,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096412,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 3,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 5,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096413,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 2,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 5,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096414,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096415,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 2,
+        "baselineWins": 2
+      },
+      "detectives": {
+        "modelWins": 4,
+        "baselineWins": 4
+      }
+    },
+    {
+      "mapSeed": 3758096416,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 5,
+        "baselineWins": 5
+      }
+    },
+    {
+      "mapSeed": 3758096417,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096418,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 5
+      }
+    },
+    {
+      "mapSeed": 3758096419,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 2,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 5,
+        "baselineWins": 5
+      }
+    },
+    {
+      "mapSeed": 3758096420,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096421,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096422,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 3,
+        "baselineWins": 3
+      },
+      "detectives": {
+        "modelWins": 5,
+        "baselineWins": 3
+      }
+    },
+    {
+      "mapSeed": 3758096423,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096424,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 2,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 5,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096425,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 4,
+        "baselineWins": 3
+      },
+      "detectives": {
+        "modelWins": 3,
+        "baselineWins": 3
+      }
+    },
+    {
+      "mapSeed": 3758096426,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 5
+      }
+    },
+    {
+      "mapSeed": 3758096427,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 2,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 5
+      }
+    },
+    {
+      "mapSeed": 3758096428,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 3,
+        "baselineWins": 1
+      },
+      "detectives": {
+        "modelWins": 4,
+        "baselineWins": 5
+      }
+    },
+    {
+      "mapSeed": 3758096429,
+      "nodeCount": 60,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096430,
+      "nodeCount": 120,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 2,
+        "baselineWins": 0
+      },
+      "detectives": {
+        "modelWins": 6,
+        "baselineWins": 6
+      }
+    },
+    {
+      "mapSeed": 3758096431,
+      "nodeCount": 199,
+      "games": 6,
+      "fugitive": {
+        "modelWins": 0,
+        "baselineWins": 2
+      },
+      "detectives": {
+        "modelWins": 4,
+        "baselineWins": 4
+      }
+    }
+  ],
+  "sides": {
+    "fugitive": {
+      "games": 288,
+      "baselineWins": 29,
+      "modelWins": 54,
+      "baselineWinRate": 0.10069444444444445,
+      "modelWinRate": 0.1875,
+      "difference": 0.08680555555555555,
+      "differenceCI95": [
+        0.027777777777777776,
+        0.14583333333333334
+      ],
+      "baselineMilliseconds": {
+        "decisions": 2933,
+        "median": 23.41588500002399,
+        "p95": 107.2558330000029
+      },
+      "modelMilliseconds": {
+        "decisions": 3802,
+        "median": 104.87515700003132,
+        "p95": 427.38890600000013
+      }
+    },
+    "detectives": {
+      "games": 288,
+      "baselineWins": 259,
+      "modelWins": 255,
+      "baselineWinRate": 0.8993055555555556,
+      "modelWinRate": 0.8854166666666666,
+      "difference": -0.013888888888888888,
+      "differenceCI95": [
+        -0.04513888888888889,
+        0.017361111111111112
+      ],
+      "baselineMilliseconds": {
+        "decisions": 12498,
+        "median": 41.42333399999188,
+        "p95": 185.8730729999952
+      },
+      "modelMilliseconds": {
+        "decisions": 12039,
+        "median": 149.49932299996726,
+        "p95": 534.2384890000103
+      }
+    }
+  },
+  "passed": false
+}

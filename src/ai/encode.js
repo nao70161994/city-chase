@@ -66,6 +66,7 @@ export function digest(state) {
     state.belief.join('.'),
     state.winner || '-',
     state.endReason || '-',
+    f.log.map(({ ticket, to, revealed }) => `${ticket}:${to}:${revealed ? 1 : 0}`).join(','),
   ].join('|');
 }
 

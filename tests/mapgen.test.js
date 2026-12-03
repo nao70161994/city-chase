@@ -14,6 +14,16 @@ test('rng: same seed gives the same sequence', () => {
   assert(deriveSeed(1, 0) !== deriveSeed(1, 1), 'derived seeds differ');
 });
 
+test('rng: a copied stream starts at the same point and advances independently', () => {
+  const sequence = createRng(27);
+  sequence.next();
+  const trial = sequence.copy();
+  const expected = sequence.copy().next();
+  equal(trial.next(), expected);
+  trial.next();
+  equal(sequence.next(), expected);
+});
+
 test('mapgen: same seed gives the same map', () => {
   equal(generateMap(7, { nodeCount: 80 }), generateMap(7, { nodeCount: 80 }));
   const other = generateMap(8, { nodeCount: 80 });
