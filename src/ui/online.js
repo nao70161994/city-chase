@@ -138,7 +138,8 @@ export function setupOnline({ onGame, onNotice, onLeave }) {
         break;
       case 'state':
         if (!start) break;
-        overlay.hidden = true;
+        // Enter the game once per start/rejoin; routine updates must not dismiss the lobby.
+        if (fresh) overlay.hidden = true;
         onGame(clientState(start, message, map), message.side, fresh);
         fresh = false;
         break;
