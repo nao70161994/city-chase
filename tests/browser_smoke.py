@@ -130,6 +130,20 @@ try:
     wait("return document.querySelector('[data-start]')?.disabled === false")
     run("document.querySelector('[data-start]').click()")
     wait("return document.querySelector('#setup').hidden && !!document.querySelector('#map .target')")
+    run("document.querySelector('#menu').click()")
+    wait("return !document.querySelector('#setup').hidden && !!document.querySelector('[data-back]')")
+    run("""
+        sockets[0].onmessage = ((receive) => (event) => {
+            receive(event);
+            if (JSON.parse(event.data).type === 'state') window.receivedLobbyState = true;
+        })(sockets[0].onmessage);
+        testRoom.sendState(testRoom.players[0]);
+    """)
+    wait("return window.receivedLobbyState === true")
+    assert run("return !document.querySelector('#setup').hidden"), 'state update dismissed the lobby'
+    run("document.querySelector('[data-back]').click()")
+    wait("return document.querySelector('#setup').hidden")
+    print('PASS routine online state updates preserve an open lobby')
     run("sockets[0].cut()")
     wait("""return !document.querySelector('#setup').hidden &&
       document.querySelector('#online-form').elements.code.value.length === 5 &&
