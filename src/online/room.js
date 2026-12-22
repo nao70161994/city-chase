@@ -158,9 +158,13 @@ export class Room {
   }
 
   reset(player) {
-    if (player.id !== this.hostId) return this.error(player.conn, 'ホストだけが戻せます');
+    const canAbandon = this.playing() && player.side !== null &&
+      !this.players.some((p) => p.id === this.hostId && p.conn !== null);
+    if (player.id !== this.hostId && !canAbandon) return this.error(player.conn, 'ホストだけが戻せます');
     this.game = null;
+    if (canAbandon) this.hostId = player.id;
     this.removeDisconnectedPlayers();
+    for (const p of this.players) this.send(p.conn, { type: 'reset' });
     this.broadcastLobby();
   }
 

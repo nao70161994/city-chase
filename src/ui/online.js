@@ -131,6 +131,13 @@ export function setupOnline({ onGame, onNotice, onLeave }) {
         lobby = message;
         renderLobby();
         break;
+      case 'reset':
+        start = null;
+        map = null;
+        fresh = false;
+        showTab('online');
+        overlay.hidden = false;
+        break;
       case 'start':
         start = message;
         map = generateMap(message.seed, { nodeCount: message.nodes });
@@ -177,9 +184,14 @@ export function setupOnline({ onGame, onNotice, onLeave }) {
       .map((n) => `<option value="${n}"${lobby.settings.nodes === n ? ' selected' : ''}>${n} 駅</option>`)
       .join('');
 
+    const hostOffline = !lobby.players.some((p) => p.host && p.connected);
     let controls;
     if (lobby.playing) {
       controls = '<p class="hint">対局中です。</p><button type="button" class="primary" data-back="1">ゲームに戻る</button>';
+      if (hostOffline && mine && mine.side !== null) {
+        controls += '<p class="hint">ホストが切断中です。再接続を待つか、対局を中止できます。</p>' +
+          '<button type="button" data-abandon="1">対局を中止</button>';
+      }
     } else {
       controls =
         `<div class="row"><span>あなたの側</span><span class="buttons">${sideButton('fugitive', '逃走者')}` +
@@ -203,6 +215,7 @@ export function setupOnline({ onGame, onNotice, onLeave }) {
     if (button.dataset.side) conn.send({ type: 'side', side: button.dataset.side === 'null' ? null : button.dataset.side });
     else if (button.dataset.start) conn.send({ type: 'start' });
     else if (button.dataset.back) overlay.hidden = true;
+    else if (button.dataset.abandon && window.confirm('今の対局を中止しますか？')) conn.send({ type: 'reset' });
     else if (button.dataset.leave) leave();
   });
   lobbyEl.addEventListener('change', (event) => {

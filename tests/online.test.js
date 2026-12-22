@@ -205,3 +205,32 @@ test('online: a saved room continues after a restart', () => {
   restored.handle('b9', { type: 'action', action: legalActions(view)[0] });
   equal(restored.game.state.detectives.filter((d) => d.movedThisRound).length, 1);
 });
+
+for (const hostSide of ['fugitive','detectives']) {
+  test('online: offline '+hostSide+' host can reconnect or participant can abandon, not spectator', () => {
+    const {room,last}=setup();
+    for (const id of ['a','s','b']) room.handle(id,{type:'join',name:id});
+    room.handle('a',{type:'side',side:hostSide});
+    room.handle('b',{type:'side',side:hostSide==='fugitive'?'detectives':'fugitive'});
+    room.handle('a',{type:'settings',nodes:60});
+    room.handle('a',{type:'start'});
+    const token=last('a','welcome').token;
+    room.handle('b',{type:'reset'});
+    assert(room.game!==null,'online host protected');
+    room.disconnect('a');
+    room.handle('s',{type:'reset'});
+    assert(room.game!==null,'spectator denied');
+    room.handle('a2',{type:'join',token});
+    equal(last('a2','welcome').playerId,1);
+    assert(room.game!==null,'reconnect retains game');
+    room.handle('b',{type:'reset'});
+    assert(room.game!==null,'reconnected host protected from stale reset');
+    room.disconnect('a2');
+    room.handle('b',{type:'reset'});
+    equal(room.game,null);
+    equal(room.hostId,last('b','welcome').playerId);
+    equal(last('b','reset').type,'reset');
+    equal(last('s','reset').type,'reset');
+    equal(last('b','lobby').playing,false);
+  });
+}
